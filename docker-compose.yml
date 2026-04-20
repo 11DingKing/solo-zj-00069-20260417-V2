@@ -19,7 +19,9 @@ services:
       retries: 50
 
   4gaBoards:
-    image: ghcr.io/rargames/4gaboards:latest
+    build: .
+    image: 4gaboards:local
+    container_name: 4gaboards
     restart: always
     networks:
       - boards-network
