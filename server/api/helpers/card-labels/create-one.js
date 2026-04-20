@@ -45,6 +45,15 @@ module.exports = {
   async fn(inputs) {
     const { values, currentUser, skipMetaUpdate, skipActions } = inputs;
 
+    const existingCardLabel = await CardLabel.findOne({
+      cardId: values.card.id,
+      labelId: values.label.id,
+    });
+
+    if (existingCardLabel) {
+      return existingCardLabel;
+    }
+
     const cardLabel = await CardLabel.create({
       ...values,
       cardId: values.card.id,
